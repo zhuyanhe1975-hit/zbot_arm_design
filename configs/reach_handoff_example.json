@@ -1,0 +1,43 @@
+{
+  "rotations": [180, 180, 180, 180, 180],
+
+  "mount": {
+    "name": "waist",
+    "pos": [0.0, 0.0, 2.0],
+    "euler_deg": [0, 0, 0]
+  },
+
+  "initial": {
+    "qpos_degree": [0.0, 45.0, -90.0, 90.0, -45.0, 0.0]
+  },
+
+  "target": {
+    "name": "handoff_target",
+    "pos": [0.2, 0.0, 2.0],
+    "euler_deg": [0, 0, 0],
+    "mask6": [1, 1, 1, 1, 1, 1],
+    "orientation_scale_m_per_rad": 0.2
+  },
+
+  "animation": {
+    "radius_m": 0.01,
+    "segment_seconds": 2.0
+  },
+
+  "search": {
+    "seed": 0,
+    "range_rad": 3.141592653589793,
+    "valid_samples": 4000,
+    "max_attempts_factor": 300,
+    "ignore_joint_ranges": true
+  },
+
+  "output": {
+    "scene_xml": "generated/reach_handoff_scene.xml",
+    "offscreen_frames_dir": "generated/reach_handoff_frames",
+    "offscreen": false,
+    "egl": false,
+    "width": 640,
+    "height": 480
+  }
+}

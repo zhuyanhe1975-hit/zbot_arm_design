@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="taikonaut">
+  <compiler angle="degree"/>
+  <include file="astronaut_assets.xml"/>
+  <worldbody>
+    <include file="astronaut_body.xml"/>
+  </worldbody>
+</mujoco>
+

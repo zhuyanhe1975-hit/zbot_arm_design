@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco>
+  <compiler meshdir="." angle="degree" />
+
+  <include file="../human/astronaut_assets.xml"/>
+  <include file="zbot_assets.xml"/>
+
+  <worldbody>
+    <!-- Astronaut (generated/parametric). You can replace this include with a generated file. -->
+    <include file="../human/astronaut_body.xml"/>
+
+    <!-- ZBOT modules (replicated). -->
+    <replicate count="6" offset="0 0 0.106" sep="_">
+      <include file="zbot_body.xml"/>
+    </replicate>
+  </worldbody>
+</mujoco>

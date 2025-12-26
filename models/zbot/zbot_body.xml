@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco>
+  <body name="ma" pos="0 0 0">
+    <site name="ma_face" pos="0 0 0" size="0.004" rgba="0 0.6 1 0.7" zaxis="0 0 1"/>
+    <geom name="ma" type="mesh" mesh="zbot_ma" material="zbot_red" contype="1" conaffinity="3" />
+    <body name="mb" pos="0 0 0">
+      <site name="mb_face" pos="0 0 0.106" size="0.004" rgba="1 0.6 0 0.7" zaxis="0 0 1"/>
+      <site name="ee_site" pos="0 0 0.106" size="0.006" rgba="1 1 0 0.9" zaxis="0 0 1"/>
+      <joint name="j_ma_mb" type="hinge" axis="0 -1 1" pos="0 0 0.053" limited="false"/>
+      <geom name="mb" type="mesh" mesh="zbot_mb"  material="zbot_green"  contype="1" conaffinity="3" />
+    </body>
+  </body>
+</mujoco>

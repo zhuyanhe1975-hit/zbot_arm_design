@@ -1,0 +1,51 @@
+{
+  "rotations": [180, 180, 180, 180, 180],
+
+  "joint_limits_degree": {
+    "lower": [-180, -180, -180, -180, -180, -180],
+    "upper": [180, 180, 180, 180, 180, 180]
+  },
+
+  "mount": {
+    "name": "waist",
+    "pos": [-0.3, 0.0, 1.2],
+    "euler_deg": [-90.0, 0.0, 0.0]
+  },
+
+  "initial": {
+    "qpos_degree": [0.0, 30.0, -30.0, 30.0, -30.0, 0.0]
+  },
+
+  "target": {
+    "name": "handoff_target",
+    "pos": [0.0, 0.3, 1.0],
+    "euler_deg": [90, 90, 90.0],
+    "mask6": [1, 1, 1, 1, 1, 1],
+    "orientation_scale_m_per_rad": 2.0,
+    "radius_m": 0.05
+  },
+
+  "safety": {
+    "d_safe_m": 0.02
+  },
+
+  "cartesian": {
+    "num_waypoints": 10
+  },
+
+  "ik": {
+    "max_iters": 200,
+    "damping": 0.001,
+    "step_scale": 0.6,
+    "tol_m": 0.001
+  },
+
+  "planner": {
+    "unbounded_joints": true
+  },
+
+  "output": {
+    "scene_xml": "generated/cartesian_ik_scene.xml",
+    "path_json": "generated/cartesian_ik_path.json"
+  }
+}

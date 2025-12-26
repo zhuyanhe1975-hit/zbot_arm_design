@@ -1,0 +1,6 @@
+{
+  "base": "models/zbot/ZBot.xml",
+  "n": 6,
+  "rotations": [0, 90, 180, 270, 0]
+}
+

@@ -1,0 +1,85 @@
+{
+  "arm": {
+    "scene_xml": "models/zbot/scene_8.xml"
+  },
+  "rotations": [180, 180, 180, 180, 180, 180, 180],
+
+  "mount": {
+    "name": "waist",
+    "pos": [-0.28, -0.1, 1.1],
+    "euler_deg": [-90.0, 0.0, 0.0]
+  },
+
+  "initial": {
+    "qpos_degree": [0.0, 30.0, -30.0, 30.0, -30.0, 0.0, 30.0, -60.0]
+  },
+
+  "safety": {
+    "d_safe_m": 0.02
+  },
+
+  "planner": {
+    "unbounded_joints": true,
+    "segment_check_steps": 60,
+    "segment_check_rad_per_step": 0.06,
+    "strategies": {
+      "try_direct": true,
+      "try_pre_approach": true,
+      "try_retreat_then_approach": true
+    }
+  },
+
+  "ik": {
+    "max_iters": 250,
+    "damping": 0.001,
+    "step_scale": 0.6,
+    "tol_m": 0.002,
+    "dq_clamp_rad": 0.6,
+    "line_search_scales": [1.0, 0.5, 0.25]
+  },
+
+  "redundancy": {
+    "clearance_m": 0.01,
+    "gain": 1.0,
+    "finite_diff_eps_rad": 0.01,
+    "distmax_m": 0.6
+  },
+
+  "posture": {
+    "gain": 0.0,
+    "curvature_weight": 1.0,
+    "magnitude_weight": 0.05
+  },
+
+  "demo": {
+    "num_targets": 12,
+    "surface_offset_m": 0.01,
+    "outward_retry_step_m": 0.02,
+    "outward_retry_count": 8,
+    "waypoints_per_target": 18,
+    "retreat_m": 0.12,
+    "approach_m": 0.08,
+    "target_site_size_m": 0.015,
+    "target_marker_rgba": "1 0.8 0.1 0.9"
+  },
+
+  "targets": [
+    { "name": "t00", "pos": [0.0, 0.31, 1.5] },
+    { "name": "t01", "pos": [0.0, 0.31, 0.7] },
+    { "name": "t02", "pos": [0.3, 0.2, 1.2] },
+    { "name": "t03", "pos": [-0.145, 0.2511473671, 1.06] },
+    { "name": "t04", "pos": [-0.233826859, 0.135, 1.06] },
+    { "name": "t05", "pos": [-0.27, 0.0, 1.06] },
+    { "name": "t06", "pos": [0.0, 0.33, 1.1975] },
+    { "name": "t07", "pos": [0.195, 0.3377499075, 1.1975] },
+    { "name": "t08", "pos": [-0.155, 0.2684678752, 1.1975] },
+    { "name": "t09", "pos": [-0.2511473671, 0.145, 1.1975] },
+    { "name": "t10", "pos": [-0.27, 0.0, 1.1975] },
+    { "name": "t11", "pos": [-0.3288924173, -0.1197070502, 1.434] }
+  ],
+
+  "output": {
+    "scene_xml": "generated/demo_surface_targets_8_scene.xml",
+    "path_json": "generated/demo_surface_targets_8_path.json"
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco>
+  <asset>
+    <mesh name="zbot_ma" file="ma.obj"/>
+    <mesh name="zbot_mb" file="mb.obj"/>
+    <material name="zbot_red" rgba="0.5 0.0 0.0 1"/>
+    <material name="zbot_green" rgba="0.0 0.5 0.0 1"/>
+  </asset>
+</mujoco>

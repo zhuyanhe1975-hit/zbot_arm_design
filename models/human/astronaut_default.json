@@ -1,0 +1,52 @@
+{
+  "name": "taikonaut",
+  "pos": [0.0, 0.0, 0.0],
+  "yaw_deg": 0.0,
+
+  "height_m": 1.72,
+  "suit_thickness_m": 0.02,
+
+  "torso_radius_m": 0.18,
+  "torso_length_m": 0.55,
+  "head_radius_m": 0.12,
+
+  "shoulder_half_width_m": 0.22,
+  "upper_arm_length_m": 0.28,
+  "forearm_length_m": 0.26,
+  "arm_radius_m": 0.07,
+
+  "hip_half_width_m": 0.16,
+  "upper_leg_length_m": 0.40,
+  "lower_leg_length_m": 0.40,
+  "leg_radius_m": 0.09,
+
+  "mount_back_site": {
+    "name": "back_mount",
+    "pos": [0.0, -0.20, 1.15],
+    "zaxis": [0.0, 0.0, 1.0]
+  },
+  "mount_waist_site": {
+    "name": "waist_mount",
+    "pos": [-0.2, 0.1, 1.05],
+    "zaxis": [0.0, 0.0, 1.0]
+  },
+
+  "mount_right_shoulder_site": {
+    "name": "right_shoulder_mount",
+    "pos": [-0.38, -0.25, 1.60],
+    "zaxis": [0.0, 1.0, 0.0]
+  },
+
+  "task_sites": [
+    {
+      "name": "backpack_tool_pick",
+      "pos": [0.0, -0.28, 1.20],
+      "zaxis": [0.0, 0.0, 1.0]
+    },
+    {
+      "name": "handoff_zone",
+      "pos": [0.0, 0.2, 1.2],
+      "zaxis": [0.0, 0.0, 1.0]
+    }
+  ]
+}

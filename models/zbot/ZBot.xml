@@ -1,0 +1,108 @@
+
+<mujoco model="zbot">
+	<option timestep="0.005"/>
+	<compiler inertiafromgeom="true" angle="degree"/>
+  	<default>
+		<default class="coliision">
+			<geom contype="1" conaffinity="0" group="4" type="mesh" mesh="mb"></geom>
+			<default class="coliision_a">
+				<geom mesh="ma"></geom>
+			</default>
+
+			<default class="coliision_b">
+				<geom mesh="mb"></geom>
+			</default>
+		</default>
+		<default class="visual">
+			<geom contype="0" conaffinity="0" group="1" type="mesh" mesh="mb"></geom>
+			<default class="visual_a">
+				<geom mesh="ma"></geom>
+			</default>
+
+			<default class="visual_b">
+				<geom mesh="mb"></geom>
+			</default>
+		</default>
+		<joint range="-180 180" limited="false"/>
+	</default>
+	<visual>
+		<headlight diffuse="0.6 0.6 0.6"  ambient="0.3 0.3 0.3" specular="0 0 0"/>
+		<rgba haze="0.15 0.25 0.35 1"/>
+		<global azimuth="150" elevation="-20"/>
+	</visual>
+    <asset>
+		<mesh name="ma" file="ma.obj"/>
+		<mesh name="mb" file="mb.obj"/>
+		<texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512"
+        height="3072"/>
+		<texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4"
+			rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+		<material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5"
+        reflectance="0.2"/>
+  	</asset>
+
+
+	<worldbody>
+		<light name="spotlight" mode="targetbodycom" target="root" pos="0 -1 2" />
+		<geom name="floor" size="0 0 .125" type="plane" material="groundplane" conaffinity="15" condim="3"/>
+		<body name="root" pos="0 0 0.0" euler="0 0 0">
+			<!-- <freejoint/> -->
+			<geom class="visual_a" pos="0 0 0"/>
+			<geom class="coliision_a" pos="0 0 0"/>
+			<!-- <geom class="clollision_a" type="cylinder" size="0.050 0.001" pos="0.0 0.0 0.001"/>
+			<geom class="clollision_a" type="cylinder" size="0.050 0.001" pos="0.0 0.0 0.0525" euler="45 0 0"/> -->
+			<body name="body_0" pos="0 0 0.0">
+				<joint name="joint_0" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+				<geom class="visual_b" pos="0 0 0"/>
+				<geom class="coliision_b" pos="0 0 0"/>
+				<geom class="visual_a" pos="0 0 0.106" euler="0 0 180"/>
+				<geom class="coliision_a" pos="0 0 0.106" euler="0 0 180"/>
+				<body name="body_1" pos="0 0 0.106" euler="0 0 180">
+					<joint name="joint_1" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+					<geom class="visual_b" pos="0 0 0"/>
+					<geom class="coliision_b" pos="0 0 0"/>
+					<geom class="visual_a" pos="0 0 0.106" euler="0 0 180"/>
+					<geom class="coliision_a" pos="0 0 0.106" euler="0 0 180"/>
+					<body name="body_2" pos="0 0 0.106" euler="0 0 180">
+						<joint name="joint_2" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+						<geom class="visual_b" pos="0 0 0"/>
+						<geom class="coliision_b" pos="0 0 0"/>
+						<geom class="visual_a" pos="0 0 0.106" euler="0 0 180"/>
+						<geom class="coliision_a" pos="0 0 0.106" euler="0 0 180"/>
+						<body name="body_3" pos="0 0 0.106" euler="0 0 180">
+							<joint name="joint_3" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+							<geom class="visual_b" pos="0 0 0"/>
+							<geom class="coliision_b" pos="0 0 0"/>
+							<geom class="visual_a" pos="0 0 0.106" euler="0 0 180"/>
+							<geom class="coliision_a" pos="0 0 0.106" euler="0 0 180"/>
+							<body name="body_4" pos="0 0 0.106" euler="0 0 180">
+								<joint name="joint_4" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+								<geom class="visual_b" pos="0 0 0"/>
+								<geom class="coliision_b" pos="0 0 0"/>
+								<geom class="visual_a" pos="0 0 0.106" euler="0 0 180"/>
+								<geom class="coliision_a" pos="0 0 0.106" euler="0 0 180"/>
+								<body name="body_5" pos="0 0 0.106" euler="0 0 180">
+									<joint name="joint_5" type="hinge"  pos="0 0 0.053" axis="0 -1 1" />
+									<geom class="visual_b" pos="0 0 0"/>
+									<geom class="coliision_b" pos="0 0 0"/>
+								</body>
+							</body>
+						</body>
+					</body>
+				</body>
+			</body>
+		</body>
+	</worldbody>
+	<actuator>
+		<motor name="motor_0"     gear="100"  joint="joint_0"/>
+		<motor name="motor_1"     gear="100"  joint="joint_1"/>
+		<motor name="motor_2"     gear="100"  joint="joint_2"/>
+		<motor name="motor_3"     gear="100"  joint="joint_3"/>
+		<motor name="motor_4"     gear="100"  joint="joint_4"/>
+		<motor name="motor_5"     gear="100"  joint="joint_5"/>
+  </actuator>
+  <keyframe>
+    <key name="key_frame1"
+         qpos="0.5 0 -0.5 0.5 0 -0.5"/>
+  </keyframe>
+</mujoco>

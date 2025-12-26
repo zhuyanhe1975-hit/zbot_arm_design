@@ -1,0 +1,108 @@
+{
+  "arm": {
+    "scene_xml": "models/zbot/scene_8.xml"
+  },
+
+  "rotations": [180, 180, 180, 180, 180, 180, 180],
+
+  "planner": {
+    "mode": "cartesian_ik", 
+    "unbounded_joints": true,
+    "segment_check_steps": 60,
+    "segment_check_rad_per_step": 0.06,
+    "solve_seconds": 15.0,
+    "simplify": false,
+    "validity_resolution": 0.01
+  },
+
+  "mount": {
+    "name": "waist",
+    "pos": [-0.28, -0.1, 1.1],
+    "euler_deg": [-90.0, 0.0, 0.0]
+  },
+
+  "initial": {
+    "qpos_degree": [0.0, 30.0, -30.0, 30.0, -30.0, 0.0, 30.0, -60.0]
+  },
+
+  "target": {
+    "name": "handoff_target",
+    "pos": [0.0, 0.3, 1.2],
+    "euler_deg": [0, 0, 0],
+    "mask6": [1, 1, 1, 0, 0, 0],
+    "orientation_scale_m_per_rad": 1.0,
+    "radius_m": 0.05
+  },
+
+  "targets": [
+    { "name": "t00", "pos": [0.0, 0.3, 1.5] },
+    { "name": "t01", "pos": [-0.2, 0.2, 1.2]},
+    { "name": "t02", "pos": [0.0, 0.3, 0.7] },
+    { "name": "t03", "pos": [0.2, 0.2, 1.2] }
+    
+  ],
+
+  "sequence": {
+    "enabled": true,
+    "loop": true,
+    "start_index": 0,
+    "dwell_seconds": 0.2
+  },
+
+  "safety": {
+    "d_safe_m": 0.02
+  },
+
+  "cartesian": {
+    "num_waypoints": 18
+  },
+
+  "ik": {
+    "max_iters": 250,
+    "damping": 0.001,
+    "step_scale": 0.6,
+    "tol_m": 0.002
+  },
+
+  "collision": {
+    "clearance_m": 0.05,
+    "gain": 1.0,
+    "finite_diff_eps_rad": 0.01,
+    "distmax_m": 0.6
+  },
+
+  "posture": {
+    "gain": 0.02,
+    "curvature_weight": 1.0,
+    "magnitude_weight": 0.05
+  },
+
+  "animation": {
+    "segment_seconds": 0.25
+  },
+
+  "visualization": {
+    "targets": {
+      "prefix": "target_pt_",
+      "radius_m": 0.014,
+      "rgba": "1 0.8 0.1 0.9"
+    },
+    "waypoints": {
+      "count": 120,
+      "radius_m": 0.01,
+      "rgba": "0.2 0.8 1 0.8"
+    },
+    "desired_waypoints": {
+      "radius_m": 0.008,
+      "rgba": "1 1 0 0.8"
+    },
+    "contacts": {
+      "count": 32,
+      "radius_m": 0.01,
+      "rgba": "1 0.2 0.2 1"
+    },
+    "collision": {
+      "highlight_rgba": [1.0, 0.2, 0.2, 1.0]
+    }
+  }
+}

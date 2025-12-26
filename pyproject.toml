@@ -1,0 +1,19 @@
+[project]
+name = "zbot-arm-design"
+version = "0.1.0"
+description = "Configuration design scaffold for ZBOT modular arm (MJCF generator)."
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.scripts]
+zbot-arm-design = "zbot_arm_design.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

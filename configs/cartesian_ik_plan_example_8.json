@@ -1,0 +1,95 @@
+{
+  "arm": {
+    "scene_xml": "models/zbot/scene_8.xml"
+  },
+
+  "rotations": [180, 180, 180, 180, 180, 180, 180],
+
+  "joint_limits_degree": {
+    "lower": [-180, -180, -180, -180, -180, -180, -180, -180],
+    "upper": [180, 180, 180, 180, 180, 180, 180, 180]
+  },
+
+  "mount": {
+    "name": "waist",
+    "pos": [-0.28, -0.0, 1.2],
+    "euler_deg": [-90.0, 0.0, 0.0]
+  },
+
+  "initial": {
+    "qpos_degree": [0.0, 30.0, -30.0, 30.0, -30.0, 0.0, 30.0, -60.0]
+  },
+
+  "target": {
+    "name": "handoff_target",
+    "pos": [-0.0, 0.3,0.7],
+    "xaxis": [-1, 0, 0],
+    "zaxis": [0, 1, 0],
+    "mask6": [1, 1, 1, 0, 0, 0],
+    "orientation_scale_m_per_rad": 1.0,
+    "radius_m": 0.05
+  },
+
+  "safety": {
+    "d_safe_m": 0.02
+  },
+
+  "cartesian": {
+    "num_waypoints": 20
+  },
+
+  "ik": {
+    "max_iters": 250,
+    "damping": 0.001,
+    "step_scale": 0.6,
+    "tol_m": 0.001
+  },
+
+  "redundancy": {
+    "clearance_m": 0.05,
+    "gain": 5.0,
+    "finite_diff_eps_rad": 0.01,
+    "distmax_m": 0.6
+  },
+
+  "posture": {
+    "gain": 0.02,
+    "curvature_weight": 1.0,
+    "magnitude_weight": 0.05
+  },
+
+  "animation": {
+    "segment_seconds": 0.6
+  },
+
+  "planner": {
+    "unbounded_joints": true,
+    "segment_check_steps": 50,
+    "segment_check_rad_per_step": 0.05
+  },
+
+  "visualization": {
+    "waypoints": {
+      "count": 120,
+      "radius_m": 0.01,
+      "rgba": "0.2 0.8 1 0.8"
+    },
+    "desired_waypoints": {
+      "radius_m": 0.008,
+      "rgba": "1 1 0 0.8"
+    },
+    "contacts": {
+      "count": 32,
+      "radius_m": 0.01,
+      "rgba": "1 0.2 0.2 1"
+    },
+    "collision": {
+      "highlight_rgba": [1.0, 0.2, 0.2, 1.0]
+    }
+  },
+
+  "output": {
+    "scene_xml": "generated/cartesian_ik_scene_8.xml",
+    "path_json": "generated/cartesian_ik_path_8.json"
+  }
+}

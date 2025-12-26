@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco>
+  <asset>
+    <material name="human_visual" rgba="0.9 0.9 0.95 0.6"/>
+    <material name="human_collision" rgba="0.9 0.3 0.3 0.2"/>
+  </asset>
+</mujoco>
+
